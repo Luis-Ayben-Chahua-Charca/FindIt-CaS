@@ -8,11 +8,19 @@
 
 **Input**: User description: "FindIt es un sistema para registrar objetos perdidos o encontrados dentro de una universidad. Un usuario (estudiante, docente o personal) puede registrar objetos, añadir o editar su descripción, consultar y buscar reportes, y cambiar su estado conservando el historial. El objetivo es reducir el tiempo que tarda un objeto en volver a su dueño y centralizar los reportes."
 
+## Clarifications
+
+### Session 2026-12-08
+
+- Q: ¿Quién debe poder editar la descripción y cambiar el estado de un reporte? → A: Cualquier estudiante, docente o miembro del personal.
+- Q: ¿«Devuelto» y «Reclamado» deben representar el mismo estado final o dos estados distintos? → A: Son etiquetas alternativas para un único estado final.
+- Q: ¿La comunidad universitaria debe iniciar sesión para usar FindIt? → A: Se requiere inicio de sesión universitario para todas las acciones.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Registrar un objeto (Priority: P1)
 
-Como estudiante, docente o miembro del personal, quiero registrar un objeto perdido o encontrado para centralizar el reporte y facilitar que pueda localizarse.
+Como estudiante, docente o miembro del personal con sesión universitaria iniciada, quiero registrar un objeto perdido o encontrado para centralizar el reporte y facilitar que pueda localizarse.
 
 **Why this priority**: Los reportes son la base del sistema y deben existir antes de que alguien pueda consultar o buscar objetos.
 
@@ -28,7 +36,7 @@ Como estudiante, docente o miembro del personal, quiero registrar un objeto perd
 
 ### User Story 2 - Describir un objeto (Priority: P2)
 
-Como persona que registra o consulta un objeto, quiero añadir o editar su descripción para distinguirlo de objetos similares.
+Como estudiante, docente o miembro del personal con sesión universitaria iniciada, quiero añadir o editar la descripción de un objeto para distinguirlo de objetos similares.
 
 **Why this priority**: Los rasgos distintivos ayudan a reconocer un objeto y mejoran la utilidad de la búsqueda y el detalle.
 
@@ -36,14 +44,14 @@ Como persona que registra o consulta un objeto, quiero añadir o editar su descr
 
 **Acceptance Scenarios**:
 
-1. **Given** que existe un reporte, **When** una persona añade una descripción con color, marca o rasgos distintivos, **Then** la descripción queda asociada al reporte y aparece en su detalle.
+1. **Given** que existe un reporte, **When** un estudiante, docente o miembro del personal con sesión universitaria iniciada añade una descripción con color, marca o rasgos distintivos, **Then** la descripción queda asociada al reporte y aparece en su detalle.
 2. **Given** que un reporte ya tiene descripción, **When** una persona la edita, **Then** el detalle muestra la descripción actualizada y no duplica el reporte.
 
 ---
 
 ### User Story 3 - Consultar y buscar reportes (Priority: P2)
 
-Como persona de la comunidad universitaria, quiero consultar el listado y buscar por datos conocidos para encontrar rápidamente reportes relevantes.
+Como persona de la comunidad universitaria con sesión iniciada, quiero consultar el listado y buscar por datos conocidos para encontrar rápidamente reportes relevantes.
 
 **Why this priority**: Encontrar reportes centralizados es el paso necesario para reconocer un objeto y acercarlo a su dueño.
 
@@ -60,7 +68,7 @@ Como persona de la comunidad universitaria, quiero consultar el listado y buscar
 
 ### User Story 4 - Actualizar el estado del objeto (Priority: P1)
 
-Como persona que consulta un reporte, quiero actualizar el estado de un objeto cuando se encuentra o se devuelve/reclama para que el listado refleje su situación y los cambios sean trazables.
+Como estudiante, docente o miembro del personal con sesión universitaria iniciada que consulta un reporte, quiero actualizar el estado de un objeto cuando se encuentra o se devuelve/reclama para que el listado refleje su situación y los cambios sean trazables.
 
 **Why this priority**: Mantener el estado actualizado evita que los reportes parezcan pendientes después de que el objeto fue localizado o devuelto.
 
@@ -68,7 +76,7 @@ Como persona que consulta un reporte, quiero actualizar el estado de un objeto c
 
 **Acceptance Scenarios**:
 
-1. **Given** que un reporte tiene estado «Perdido», **When** una persona lo actualiza a «Encontrado», **Then** el nuevo estado se muestra y el historial registra ambos estados y la fecha del cambio.
+1. **Given** que un reporte tiene estado «Perdido», **When** un estudiante, docente o miembro del personal lo actualiza a «Encontrado», **Then** el nuevo estado se muestra y el historial registra ambos estados y la fecha del cambio.
 2. **Given** que un reporte tiene estado «Encontrado», **When** una persona lo actualiza a «Devuelto» o «Reclamado», **Then** el nuevo estado se muestra y el historial conserva el cambio.
 3. **Given** que el cambio solicitado no está permitido o el reporte no existe, **When** la persona intenta actualizarlo, **Then** el estado no cambia y se muestra un mensaje comprensible en español.
 
@@ -78,6 +86,7 @@ Como persona que consulta un reporte, quiero actualizar el estado de un objeto c
 - Si un reporte no tiene descripción detallada, se puede consultar el resto de sus datos sin mostrar una descripción inventada.
 - Si una búsqueda no incluye criterios o no encuentra coincidencias, el listado y el mensaje de resultados vacíos se presentan sin error.
 - Si se intenta cambiar un reporte que ya está en estado final («Devuelto» o «Reclamado»), no se permite otro cambio de estado.
+- Si una persona sin sesión universitaria iniciada intenta registrar, consultar, buscar, describir o cambiar el estado, la acción no se realiza y se indica en español que debe iniciar sesión.
 - Los datos de contacto de quien reporta no se solicitan ni se muestran en esta funcionalidad.
 
 ## Requirements *(mandatory)*
@@ -88,14 +97,15 @@ Como persona que consulta un reporte, quiero actualizar el estado de un objeto c
 - **FR-002**: Cada reporte MUST incluir nombre, categoría, lugar y fecha en que el objeto se perdió o encontró. La categoría MUST ser una de estas: electrónico, documento, ropa, accesorio u otro.
 - **FR-003**: El sistema MUST asignar a cada reporte un identificador único y registrar la fecha de creación del reporte.
 - **FR-004**: El sistema MUST asignar el estado inicial «Perdido» a un reporte de objeto perdido y «Encontrado» a un reporte de objeto encontrado.
-- **FR-005**: El sistema MUST permitir añadir y editar la descripción de un reporte, incluyendo color, marca y rasgos distintivos cuando se conozcan.
+- **FR-005**: El sistema MUST permitir a cualquier estudiante, docente o miembro del personal añadir y editar la descripción de un reporte, incluyendo color, marca y rasgos distintivos cuando se conozcan.
 - **FR-006**: El sistema MUST permitir consultar un listado de reportes y ver el detalle de cada reporte.
 - **FR-007**: El sistema MUST permitir buscar reportes por palabra clave, categoría, lugar, tipo (perdido o encontrado) y estado.
 - **FR-008**: Cuando se usan varios criterios de búsqueda, el sistema MUST devolver únicamente los reportes que coinciden con todos los criterios indicados. La palabra clave MUST buscar en el nombre y la descripción.
-- **FR-009**: El sistema MUST permitir las transiciones «Perdido» → «Encontrado» → «Devuelto» o «Reclamado». Un reporte que se registra como encontrado puede pasar directamente a «Devuelto» o «Reclamado». Los estados «Devuelto» y «Reclamado» son finales.
+- **FR-009**: El sistema MUST permitir a cualquier estudiante, docente o miembro del personal realizar las transiciones «Perdido» → «Encontrado» → «Devuelto» o «Reclamado». Un reporte que se registra como encontrado puede pasar directamente a «Devuelto» o «Reclamado». Los estados «Devuelto» y «Reclamado» son finales.
 - **FR-010**: Cada cambio de estado MUST conservar en el historial el estado anterior, el estado nuevo y la fecha del cambio.
 - **FR-011**: El sistema MUST rechazar reportes incompletos, fechas inválidas y cambios de estado no permitidos, e informar el error en español con instrucciones comprensibles.
 - **FR-012**: Esta funcionalidad MUST evitar solicitar o exponer datos de contacto de quien reporta un objeto.
+- **FR-013**: El sistema MUST exigir una sesión iniciada con una cuenta universitaria para registrar, consultar, buscar, añadir o editar descripciones y cambiar estados.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -113,7 +123,8 @@ Como persona que consulta un reporte, quiero actualizar el estado de un objeto c
 
 ## Assumptions
 
-- Todos los estudiantes, docentes y miembros del personal pueden registrar, consultar y buscar reportes; esta especificación no define cuentas ni permisos diferenciados.
+- Todos los estudiantes, docentes y miembros del personal con sesión universitaria iniciada pueden registrar, consultar, buscar, describir y cambiar el estado de reportes; no hay permisos diferenciados entre esos grupos.
+- Se dispone de un mecanismo de inicio de sesión con cuenta universitaria; la especificación no elige proveedor ni método de autenticación.
 - La fecha indicada por quien reporta corresponde al día en que perdió o encontró el objeto. El sistema también registra por separado la fecha en que se creó el reporte.
 - Una descripción detallada es opcional al crear un reporte y puede añadirse o editarse después.
 - Las búsquedas pueden combinar criterios; cuando se combinan, todos deben coincidir. La palabra clave se compara con el nombre y la descripción.
