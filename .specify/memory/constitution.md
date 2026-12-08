@@ -1,50 +1,68 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: sin versión ratificada → 1.0.0 (adopción inicial)
+Modified principles: ninguno; se adoptan Simplicidad primero, Especificación antes del código,
+Pruebas obligatorias, Integridad de datos, Usabilidad y Privacidad.
+Added sections: Alcance funcional; Flujo de desarrollo.
+Removed sections: ninguno.
+Follow-up TODOs: ninguno.
+-->
+# FindIt Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Simplicidad primero
+FindIt MUST limitarse a registrar, describir, consultar, buscar y cambiar el estado de objetos
+perdidos o encontrados. No se implementarán funciones adicionales fuera de estas capacidades.
+Este límite evita complejidad que no responde al propósito del sistema.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Especificación antes del código
+Ninguna funcionalidad se implementará sin una especificación, un plan y una lista de tareas
+aprobados. Los tres artefactos MUST estar disponibles antes de comenzar la implementación.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Pruebas obligatorias
+Cada historia de usuario MUST incluir pruebas de aceptación. Todas sus pruebas de aceptación
+MUST pasar antes de considerar terminada esa historia.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Integridad de datos
+Cada objeto MUST tener un identificador único, una fecha de registro y un estado permitido por
+la especificación vigente. Cada cambio de estado MUST quedar registrado para conservar su
+trazabilidad.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Usabilidad
+La interfaz MUST permitir que estudiantes y personal usen las funciones del sistema sin
+capacitación previa. Los mensajes de error MUST ser comprensibles y estar en español.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. Privacidad
+Los datos de contacto de quien reporta un objeto MUST mostrarse únicamente a las personas
+autorizadas a consultarlos. Las especificaciones y pruebas de cada función que exponga esos
+datos MUST verificar esta restricción.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Alcance funcional
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Las operaciones disponibles son registrar, describir, consultar, buscar y cambiar el estado de
+un objeto. La especificación de cada funcionalidad MUST definir los estados válidos que apliquen
+y los cambios de estado permitidos; el historial de cambios MUST conservarse.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Flujo de desarrollo
+
+Antes de implementar una historia, el equipo MUST aprobar su especificación, plan y tareas.
+Cada historia MUST tener pruebas de aceptación ejecutables y MUST permanecer incompleta hasta
+que dichas pruebas pasen. Las revisiones de cambios MUST comprobar el cumplimiento de esta
+constitución y de las pruebas aplicables.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Toda propuesta de cambio a esta constitución MUST documentar el motivo, el contenido afectado,
+la nueva versión y la fecha. El cambio MUST aprobarse y registrarse en este archivo antes de
+aplicarse como norma del proyecto.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+La versión sigue SemVer: MAJOR para cambios incompatibles o eliminación de principios, MINOR
+para principios o requisitos nuevos o materialmente ampliados, y PATCH para aclaraciones sin
+cambio de significado. La fecha de última enmienda MUST actualizarse con cada cambio aprobado.
+
+El equipo MUST revisar el cumplimiento al aprobar especificaciones, planes, tareas y cambios de
+código. Si una propuesta entra en conflicto con esta constitución, MUST resolverse y documentarse
+el conflicto antes de aprobar la propuesta.
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-08 | **Last Amended**: 2026-12-08
