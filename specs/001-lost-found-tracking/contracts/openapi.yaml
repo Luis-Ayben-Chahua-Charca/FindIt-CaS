@@ -1,0 +1,93 @@
+openapi: 3.1.0
+info:
+  title: FindIt API
+  version: 1.0.0
+paths:
+  /api/objetos:
+    get:
+      summary: Consultar y buscar objetos
+      parameters:
+        - { name: palabra_clave, in: query, schema: { type: string } }
+        - { name: categoria, in: query, schema: { type: string, enum: [electronico, documento, ropa, accesorio, otro] } }
+        - { name: lugar, in: query, schema: { type: string } }
+        - { name: tipo, in: query, schema: { type: string, enum: [perdido, encontrado] } }
+        - { name: estado, in: query, schema: { type: string, enum: [PERDIDO, ENCONTRADO, FINALIZADO] } }
+      responses:
+        "200": { description: Listado de objetos }
+        "401": { description: Sesión universitaria requerida }
+    post:
+      summary: Registrar un objeto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegistroObjeto"
+      responses:
+        "201": { description: Objeto creado }
+        "400": { description: Datos inválidos en español }
+        "401": { description: Sesión universitaria requerida }
+  /api/objetos/{objeto_id}:
+    get:
+      summary: Consultar el detalle de un objeto
+      parameters:
+        - { name: objeto_id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Detalle del objeto }
+        "401": { description: Sesión universitaria requerida }
+        "404": { description: Objeto no encontrado }
+    patch:
+      summary: Editar la descripción de un objeto
+      parameters:
+        - { name: objeto_id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DescripcionObjeto"
+      responses:
+        "200": { description: Descripción actualizada }
+        "400": { description: Datos inválidos en español }
+        "401": { description: Sesión universitaria requerida }
+        "404": { description: Objeto no encontrado }
+  /api/objetos/{objeto_id}/estado:
+    patch:
+      summary: Cambiar el estado de un objeto
+      parameters:
+        - { name: objeto_id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CambioEstado"
+      responses:
+        "200": { description: Estado y transición registrados }
+        "400": { description: Transición inválida en español }
+        "401": { description: Sesión universitaria requerida }
+        "404": { description: Objeto no encontrado }
+
+components:
+  schemas:
+    RegistroObjeto:
+      type: object
+      required: [nombre, categoria, tipo, lugar, fecha_suceso]
+      properties:
+        nombre: { type: string, minLength: 1, maxLength: 150 }
+        categoria: { type: string, enum: [electronico, documento, ropa, accesorio, otro] }
+        tipo: { type: string, enum: [perdido, encontrado] }
+        lugar: { type: string, minLength: 1, maxLength: 200 }
+        fecha_suceso: { type: string, format: date }
+        descripcion: { type: string, maxLength: 5000 }
+    DescripcionObjeto:
+      type: object
+      required: [descripcion]
+      properties:
+        descripcion: { type: string, maxLength: 5000 }
+    CambioEstado:
+      type: object
+      required: [estado]
+      properties:
+        estado: { type: string, enum: [ENCONTRADO, FINALIZADO] }
+        motivo_final: { type: string, enum: [DEVUELTO, RECLAMADO] }
