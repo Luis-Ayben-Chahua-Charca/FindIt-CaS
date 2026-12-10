@@ -37,10 +37,45 @@
     </section>
     <section>
       <h2>Buscar objetos</h2>
-      <input id="keyword" placeholder="Palabra clave">
-      <button id="search-button" type="button">Buscar</button>
+      <form id="search-form">
+        <label>Palabra clave
+          <input id="keyword" name="palabra_clave" placeholder="Nombre o descripción">
+        </label>
+        <label>Categoría
+          <select id="category" name="categoria">
+            <option value="">Todas</option>
+            <option value="electronico">Electrónico</option>
+            <option value="documento">Documento</option>
+            <option value="ropa">Ropa</option>
+            <option value="accesorio">Accesorio</option>
+            <option value="otro">Otro</option>
+          </select>
+        </label>
+        <label>Lugar
+          <input id="place" name="lugar" placeholder="Lugar">
+        </label>
+        <label>Tipo
+          <select id="type" name="tipo">
+            <option value="">Todos</option>
+            <option value="perdido">Perdido</option>
+            <option value="encontrado">Encontrado</option>
+          </select>
+        </label>
+        <label>Estado
+          <select id="state" name="estado">
+            <option value="">Todos</option>
+            <option value="PERDIDO">Perdido</option>
+            <option value="ENCONTRADO">Encontrado</option>
+            <option value="FINALIZADO">Finalizado</option>
+          </select>
+        </label>
+        <button type="submit">Buscar</button>
+      </form>
     </section>
     <section id="results" aria-live="polite"></section>
+    <section id="detail" aria-live="polite">
+      <p>Seleccione un objeto para ver su detalle.</p>
+    </section>
   </main>
   <script src="/app.js"></script>
 </body>

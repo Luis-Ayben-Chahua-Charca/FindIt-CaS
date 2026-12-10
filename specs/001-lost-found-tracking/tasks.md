@@ -170,6 +170,9 @@ flow and rejects transitions from the final state.
 - [X] T040 Run the complete pytest suite and fix acceptance, integration and unit failures
 - [X] T041 Run the quickstart.md validation scenarios and verify Spanish user-facing errors
 - [X] T042 Update README.md with setup and run instructions
+- [X] T043 Escape user-provided text (nombre, lugar, descripcion, historial) before inserting it into the DOM in app/static/app.js, avoiding innerHTML with unescaped data
+- [X] T044 [US4] Prevent PERDIDO → FINALIZADO transitions in app/services/state_service.py and
+  app/static/app.js, and verify the 400 response in tests/integration/test_change_state.py
 
 ## Dependencies & Execution Order
 

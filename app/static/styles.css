@@ -33,6 +33,24 @@ button {
   cursor: pointer;
 }
 .object-card {
-  border-bottom: 1px solid #dde3ed;
-  padding: 12px 0;
+  border: 1px solid #dde3ed;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.object-card button {
+  margin-top: 8px;
+}
+.detail-grid {
+  display: grid;
+  gap: 8px;
+}
+.history-list {
+  padding-left: 20px;
+}
+.muted {
+  color: #59657a;
+}
+form label {
+  min-width: 0;
 }

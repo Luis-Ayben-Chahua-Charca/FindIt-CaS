@@ -28,3 +28,22 @@ def test_state_history_and_invalid_final_transition(client):
         json={"estado": "ENCONTRADO"},
     )
     assert invalid.status_code == 400
+
+
+def test_lost_object_cannot_transition_directly_to_finalized(client):
+    headers = {"X-University-Session": "universidad-test"}
+    created = client.post("/api/objetos", headers=headers, json={
+        "nombre": "Paraguas",
+        "categoria": "otro",
+        "tipo": "perdido",
+        "lugar": "Entrada",
+        "fecha_suceso": "2026-12-09",
+    }).json()
+
+    response = client.patch(
+        f"/api/objetos/{created['id']}/estado",
+        headers=headers,
+        json={"estado": "FINALIZADO", "motivo_final": "DEVUELTO"},
+    )
+
+    assert response.status_code == 400

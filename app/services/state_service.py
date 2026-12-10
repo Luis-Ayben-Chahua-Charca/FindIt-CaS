@@ -17,7 +17,6 @@ def change_state(
 
     allowed = (
         (previous == ObjectState.PERDIDO and estado_nuevo == ObjectState.ENCONTRADO)
-        or (previous == ObjectState.PERDIDO and estado_nuevo == ObjectState.FINALIZADO)
         or (previous == ObjectState.ENCONTRADO and estado_nuevo == ObjectState.FINALIZADO)
     )
     if not allowed:
