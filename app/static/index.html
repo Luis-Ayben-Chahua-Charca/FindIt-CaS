@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FindIt</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>FindIt</h1>
+    <p>Objetos perdidos y encontrados de la universidad</p>
+    <section>
+      <h2>Registrar objeto</h2>
+      <form id="register-form">
+        <label>Nombre <input name="nombre" required></label>
+        <label>Categoría
+          <select name="categoria" required>
+            <option value="electronico">Electrónico</option>
+            <option value="documento">Documento</option>
+            <option value="ropa">Ropa</option>
+            <option value="accesorio">Accesorio</option>
+            <option value="otro">Otro</option>
+          </select>
+        </label>
+        <label>Tipo
+          <select name="tipo" required>
+            <option value="perdido">Perdido</option>
+            <option value="encontrado">Encontrado</option>
+          </select>
+        </label>
+        <label>Lugar <input name="lugar" required></label>
+        <label>Fecha <input name="fecha_suceso" type="date" required></label>
+        <label>Descripción <textarea name="descripcion"></textarea></label>
+        <button type="submit">Registrar</button>
+      </form>
+    </section>
+    <section>
+      <h2>Buscar objetos</h2>
+      <input id="keyword" placeholder="Palabra clave">
+      <button id="search-button" type="button">Buscar</button>
+    </section>
+    <section id="results" aria-live="polite"></section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
